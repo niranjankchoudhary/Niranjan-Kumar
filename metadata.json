@@ -1,0 +1,6 @@
+{
+  "name": "Anjel Store",
+  "description": "An elegant, mobile-friendly storefront for cosmetics and stationery items with product search, shopping cart, custom delivery pricing, and automated WhatsApp checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
