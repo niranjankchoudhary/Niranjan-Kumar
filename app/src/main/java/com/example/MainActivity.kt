@@ -454,59 +454,15 @@ fun ShopTabScreen(
             )
         }
 
-        if (filteredProducts.isEmpty()) {
-            item {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 40.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Search,
-                        contentDescription = "No Products Found",
-                        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
-                        modifier = Modifier.size(60.dp)
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "No products found matches your query.",
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = "Try searching something else or switch filters.",
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
-                    )
-                }
-            }
-        } else {
-            // Unrolling list items in 2-column horizontal rows
-            val chunks = filteredProducts.chunked(2)
-            items(chunks) { rowItems ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    rowItems.forEach { product ->
-                        Box(modifier = Modifier.weight(1f).padding(bottom = 12.dp)) {
-                            ProductGridItem(
-                                product = product,
-                                viewModel = viewModel,
-                                onClick = { onProductClick(product) },
-                                onAddToCart = {
-                                    viewModel.addToCart(product)
-                                    Toast.makeText(context, "${product.name} added to cart!", Toast.LENGTH_SHORT).show()
-                                }
-                            )
-                        }
-                    }
-                    if (rowItems.size == 1) {
-                        Spacer(modifier = Modifier.weight(1f))
-                    }
-                }
-            }
+        item {
+            ProductList(
+                viewModel = viewModel,
+                onProductClick = onProductClick,
+                categoryFilter = selectedCategory,
+                searchQuery = searchQuery,
+                isScrollable = false,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
